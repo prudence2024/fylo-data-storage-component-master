@@ -1,0 +1,212 @@
+/* Import statement */
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* Css Variables */
+:root{
+
+    /* Colors */
+    --gradient: linear-gradient(to right,hsl(6, 100%, 80%), hsl(335, 100%, 65%));
+    --Blue-200: hsl(243, 100%, 93%);
+    --Grayish-Blue: hsl(229, 7%, 55%);
+    --Blue-850: hsl(228, 56%, 26%);
+    --Blue-950: hsl(229, 57%, 11%);
+
+    /* Font Size */
+    --fs-p:0.875rem;
+
+    /* Font Weight */
+    --fw-400:400;
+    --fw-700:700;
+
+}
+body{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    background-image: url(images/bg-mobile.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: bottom;
+    font-family:'Raleway',sans-serif;
+    gap:3rem;
+}
+.component{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap:2rem;
+    max-width: 375px;
+    padding: 2rem 1.5rem;
+
+}
+.storage-location{
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    background-color: var(--Blue-850);
+    border-radius: 10px 100px 10px 10px;
+    padding:2rem 2.5rem;
+    width: 100%;
+    max-width: 246px;
+    
+}
+.logo{
+    display: block;
+    width: auto;
+}
+.upload{
+    display: flex;
+    gap:1rem;
+}
+.img-border{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 3rem;
+    height: 3rem;
+    background-color: var(--Blue-950);
+    border-radius: 10px;
+}
+.memory-size{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background-color: var(--Blue-850);
+    border-radius: 10px;
+    padding: 2rem 2.5rem;
+}
+.memory-size p{
+    color: var(--Blue-200);
+    font-size: var(--fs-p);
+}
+mark{
+    background-color: transparent;
+    font-weight: var(--fw-700);
+    color: var(--Blue-200);
+}
+.indicator-container {
+    width: 240px;
+    background-color: var(--Blue-950);
+    padding: 3px;
+    border-radius: 20px;
+    position: relative;
+}
+.indicator {
+    height: 14px;
+    width: 70%; /* change this % to adjust progress */
+    background-image: var(--gradient);
+    border-radius: 20px;
+    position: relative;
+}
+.ball {
+    position: absolute;
+    right: calc(35% - 10px);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 11px;
+    height: 11px;
+    background: #fff;
+    border-radius: 50%;
+}
+.text{
+    display: flex;
+    justify-content: space-between;
+    width:100%;
+}
+.popup{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    gap:0.5rem;
+    background-color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    font-weight: var(--fw-700);
+    position: absolute;
+    top: 9rem;
+}
+.text1{
+    font-weight: var(--fw-700);
+    font-size: 40px;
+    color:var(--Blue-950);
+}
+.text2{
+    font-weight: var(--fw-700);
+    color:var(--Grayish-Blue);
+}
+.attribution {
+    font-size: 11px;
+    text-align: center; 
+}
+.attribution a {
+    color: var(--Blue-200);
+    text-decoration: none;
+}
+.attribution a:hover{
+    background: var(--gradient);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: var(--fw-700);
+}
+@media(min-width:1024px){
+    body{
+        background-color: var(--Blue-950);
+        background-image: url(images/bg-desktop.png);
+        background-position: bottom;
+        background-size: contain;
+        justify-content: center;
+        align-items: center;
+    }
+    .component {
+        flex-direction: row;
+        justify-content: center;
+        align-items: flex-end;
+        gap: 2rem;
+        max-width:768px;
+        z-index: 100;
+    }
+    .storage-location {
+        max-width: 300px;
+        padding: 2rem 4rem 2rem 2rem;
+    }
+    .indicator-container{
+        width:500px;
+    }
+    .ball{
+        right: calc(32.8% - 10px);
+
+    }
+    .memory-size{
+        align-items: flex-start;
+        padding: 1rem 2.5rem;
+    }
+    .popup{
+        top: -3rem;
+        right: 2rem;
+        padding: 1rem 2rem;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        z-index: 10;
+    }
+    .popup::after{
+        content:"";
+        position: absolute;
+        bottom: -17px;
+        left: 92.3%;
+        width: 0;
+        height: 0;
+        transform: translateX(-50%);
+        border-left:32px solid transparent;
+        border-top: 32px solid white; 
+
+
+    }
+
+}
